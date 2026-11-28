@@ -1,0 +1,508 @@
+{
+ "slug": "tag-mass-manager",
+ "module": "tag-mass-manager/src/tag-engine",
+ "function": "planSingleNoteTagAction",
+ "cases": [
+  {
+   "name": "rename-updates-frontmatter-and-inline-preserving-code-and-url",
+   "args": [
+    "Projects/Alpha.md",
+    "---\ntags:\n  - draft\n  - keep\n---\n# Alpha\nWork on #draft today.\nInline `#draft` stays.\nSee https://notemods.com/docs#draft and [[Other#draft]].\n```md\n#draft inside fence\n```\n",
+    {
+     "kind": "rename",
+     "fromTag": "draft",
+     "toTag": "review"
+    },
+    ""
+   ],
+   "expected": {
+    "path": "Projects/Alpha.md",
+    "matched": true,
+    "changed": true,
+    "nextContent": "---\ntags:\n  - review\n  - keep\n---\n# Alpha\nWork on #review today.\nInline `#draft` stays.\nSee https://notemods.com/docs#draft and [[Other#draft]].\n```md\n#draft inside fence\n```\n",
+    "changes": [
+     {
+      "location": "frontmatter",
+      "action": "renamed",
+      "before": "#draft",
+      "after": "#review"
+     },
+     {
+      "location": "inline",
+      "action": "renamed",
+      "before": "#draft",
+      "after": "#review"
+     }
+    ],
+    "diffLines": [
+     {
+      "lineNumber": 2,
+      "kind": "same",
+      "beforeLine": "tags:",
+      "afterLine": "tags:"
+     },
+     {
+      "lineNumber": 3,
+      "kind": "changed",
+      "beforeLine": "  - draft",
+      "afterLine": "  - review"
+     },
+     {
+      "lineNumber": 4,
+      "kind": "same",
+      "beforeLine": "  - keep",
+      "afterLine": "  - keep"
+     },
+     {
+      "lineNumber": 6,
+      "kind": "same",
+      "beforeLine": "# Alpha",
+      "afterLine": "# Alpha"
+     },
+     {
+      "lineNumber": 7,
+      "kind": "changed",
+      "beforeLine": "Work on #draft today.",
+      "afterLine": "Work on #review today."
+     },
+     {
+      "lineNumber": 8,
+      "kind": "same",
+      "beforeLine": "Inline `#draft` stays.",
+      "afterLine": "Inline `#draft` stays."
+     }
+    ]
+   }
+  },
+  {
+   "name": "delete-removes-frontmatter-and-inline-tag-cleanly",
+   "args": [
+    "Notes/Old.md",
+    "---\ntags: [obsolete, active]\n---\nKeep #active and drop #obsolete cleanly.\n",
+    {
+     "kind": "delete",
+     "tag": "obsolete"
+    },
+    ""
+   ],
+   "expected": {
+    "path": "Notes/Old.md",
+    "matched": true,
+    "changed": true,
+    "nextContent": "---\ntags: [active]\n---\nKeep #active and drop cleanly.\n",
+    "changes": [
+     {
+      "location": "frontmatter",
+      "action": "deleted",
+      "before": "#obsolete"
+     },
+     {
+      "location": "inline",
+      "action": "deleted",
+      "before": "#obsolete"
+     }
+    ],
+    "diffLines": [
+     {
+      "lineNumber": 1,
+      "kind": "same",
+      "beforeLine": "---",
+      "afterLine": "---"
+     },
+     {
+      "lineNumber": 2,
+      "kind": "changed",
+      "beforeLine": "tags: [obsolete, active]",
+      "afterLine": "tags: [active]"
+     },
+     {
+      "lineNumber": 3,
+      "kind": "same",
+      "beforeLine": "---",
+      "afterLine": "---"
+     },
+     {
+      "lineNumber": 4,
+      "kind": "changed",
+      "beforeLine": "Keep #active and drop #obsolete cleanly.",
+      "afterLine": "Keep #active and drop cleanly."
+     },
+     {
+      "lineNumber": 5,
+      "kind": "same",
+      "beforeLine": "",
+      "afterLine": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "add-frontmatter-creates-yaml-when-missing",
+   "args": [
+    "Inbox/Quick.md",
+    "# Quick note\nBody text.\n",
+    {
+     "kind": "add",
+     "tag": "inbox",
+     "target": "frontmatter"
+    },
+    "Inbox"
+   ],
+   "expected": {
+    "path": "Inbox/Quick.md",
+    "matched": true,
+    "changed": true,
+    "nextContent": "---\ntags:\n  - inbox\n---\n# Quick note\nBody text.\n",
+    "changes": [
+     {
+      "location": "frontmatter",
+      "action": "added",
+      "after": "#inbox"
+     }
+    ],
+    "diffLines": [
+     {
+      "lineNumber": 1,
+      "kind": "added",
+      "beforeLine": "",
+      "afterLine": "---"
+     },
+     {
+      "lineNumber": 2,
+      "kind": "added",
+      "beforeLine": "",
+      "afterLine": "tags:"
+     },
+     {
+      "lineNumber": 3,
+      "kind": "added",
+      "beforeLine": "",
+      "afterLine": "  - inbox"
+     },
+     {
+      "lineNumber": 4,
+      "kind": "added",
+      "beforeLine": "",
+      "afterLine": "---"
+     },
+     {
+      "lineNumber": 5,
+      "kind": "same",
+      "beforeLine": "# Quick note",
+      "afterLine": "# Quick note"
+     }
+    ]
+   }
+  },
+  {
+   "name": "refactor-hierarchy-moves-nested-tags-without-touching-siblings",
+   "args": [
+    "Projects/Beta.md",
+    "---\ntags:\n  - project/beta\n  - projects/other\n---\nTrack #project/beta/spec and #projects/other.\n",
+    {
+     "kind": "refactor-hierarchy",
+     "fromPrefix": "project",
+     "toPrefix": "archive/2026"
+    },
+    ""
+   ],
+   "expected": {
+    "path": "Projects/Beta.md",
+    "matched": true,
+    "changed": true,
+    "nextContent": "---\ntags:\n  - archive/2026/beta\n  - projects/other\n---\nTrack #archive/2026/beta/spec and #projects/other.\n",
+    "changes": [
+     {
+      "location": "frontmatter",
+      "action": "renamed",
+      "before": "#project/beta",
+      "after": "#archive/2026/beta"
+     },
+     {
+      "location": "inline",
+      "action": "renamed",
+      "before": "#project/beta/spec",
+      "after": "#archive/2026/beta/spec"
+     }
+    ],
+    "diffLines": [
+     {
+      "lineNumber": 2,
+      "kind": "same",
+      "beforeLine": "tags:",
+      "afterLine": "tags:"
+     },
+     {
+      "lineNumber": 3,
+      "kind": "changed",
+      "beforeLine": "  - project/beta",
+      "afterLine": "  - archive/2026/beta"
+     },
+     {
+      "lineNumber": 4,
+      "kind": "same",
+      "beforeLine": "  - projects/other",
+      "afterLine": "  - projects/other"
+     },
+     {
+      "lineNumber": 5,
+      "kind": "same",
+      "beforeLine": "---",
+      "afterLine": "---"
+     },
+     {
+      "lineNumber": 6,
+      "kind": "changed",
+      "beforeLine": "Track #project/beta/spec and #projects/other.",
+      "afterLine": "Track #archive/2026/beta/spec and #projects/other."
+     },
+     {
+      "lineNumber": 7,
+      "kind": "same",
+      "beforeLine": "",
+      "afterLine": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "merge-deduplicates-multiple-sources-in-same-note",
+   "args": [
+    "Tasks/List.md",
+    "---\ntags: [todo, tasks]\n---\nItems #todo #tasks done.\n",
+    {
+     "kind": "merge",
+     "sourceTags": [
+      "todo",
+      "tasks"
+     ],
+     "targetTag": "action"
+    },
+    ""
+   ],
+   "expected": {
+    "path": "Tasks/List.md",
+    "matched": true,
+    "changed": true,
+    "nextContent": "---\ntags: [action]\n---\nItems #action done.\n",
+    "changes": [
+     {
+      "location": "frontmatter",
+      "action": "merged",
+      "before": "#todo",
+      "after": "#action"
+     },
+     {
+      "location": "frontmatter",
+      "action": "merged",
+      "before": "#tasks",
+      "after": "#action"
+     },
+     {
+      "location": "inline",
+      "action": "merged",
+      "before": "#todo",
+      "after": "#action"
+     },
+     {
+      "location": "inline",
+      "action": "merged",
+      "before": "#tasks",
+      "after": "#action"
+     }
+    ],
+    "diffLines": [
+     {
+      "lineNumber": 1,
+      "kind": "same",
+      "beforeLine": "---",
+      "afterLine": "---"
+     },
+     {
+      "lineNumber": 2,
+      "kind": "changed",
+      "beforeLine": "tags: [todo, tasks]",
+      "afterLine": "tags: [action]"
+     },
+     {
+      "lineNumber": 3,
+      "kind": "same",
+      "beforeLine": "---",
+      "afterLine": "---"
+     },
+     {
+      "lineNumber": 4,
+      "kind": "changed",
+      "beforeLine": "Items #todo #tasks done.",
+      "afterLine": "Items #action done."
+     },
+     {
+      "lineNumber": 5,
+      "kind": "same",
+      "beforeLine": "",
+      "afterLine": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "split-expands-one-tag-into-multiple-tags",
+   "args": [
+    "Work/Urgent.md",
+    "---\ntags:\n  - work-urgent\n---\nHandle #work-urgent now.\n",
+    {
+     "kind": "split",
+     "sourceTag": "work-urgent",
+     "targetTags": [
+      "work",
+      "urgent"
+     ]
+    },
+    ""
+   ],
+   "expected": {
+    "path": "Work/Urgent.md",
+    "matched": true,
+    "changed": true,
+    "nextContent": "---\ntags:\n  - work\n  - urgent\n---\nHandle #work #urgent now.\n",
+    "changes": [
+     {
+      "location": "frontmatter",
+      "action": "split",
+      "before": "#work-urgent",
+      "after": "#work #urgent"
+     },
+     {
+      "location": "inline",
+      "action": "split",
+      "before": "#work-urgent",
+      "after": "#work #urgent"
+     }
+    ],
+    "diffLines": [
+     {
+      "lineNumber": 2,
+      "kind": "same",
+      "beforeLine": "tags:",
+      "afterLine": "tags:"
+     },
+     {
+      "lineNumber": 3,
+      "kind": "changed",
+      "beforeLine": "  - work-urgent",
+      "afterLine": "  - work"
+     },
+     {
+      "lineNumber": 4,
+      "kind": "added",
+      "beforeLine": "",
+      "afterLine": "  - urgent"
+     },
+     {
+      "lineNumber": 5,
+      "kind": "same",
+      "beforeLine": "---",
+      "afterLine": "---"
+     },
+     {
+      "lineNumber": 6,
+      "kind": "changed",
+      "beforeLine": "Handle #work-urgent now.",
+      "afterLine": "Handle #work #urgent now."
+     },
+     {
+      "lineNumber": 7,
+      "kind": "same",
+      "beforeLine": "",
+      "afterLine": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "normalize-case-converts-to-kebab-case",
+   "args": [
+    "Meetings/Sync.md",
+    "---\ntags:\n  - Meeting_Notes\n---\nAgenda #WeeklySync.\n",
+    {
+     "kind": "normalize-case",
+     "mode": "kebab-case"
+    },
+    ""
+   ],
+   "expected": {
+    "path": "Meetings/Sync.md",
+    "matched": true,
+    "changed": true,
+    "nextContent": "---\ntags:\n  - meeting-notes\n---\nAgenda #weekly-sync.\n",
+    "changes": [
+     {
+      "location": "frontmatter",
+      "action": "normalized",
+      "before": "#Meeting_Notes",
+      "after": "#meeting-notes"
+     },
+     {
+      "location": "inline",
+      "action": "normalized",
+      "before": "#WeeklySync",
+      "after": "#weekly-sync"
+     }
+    ],
+    "diffLines": [
+     {
+      "lineNumber": 2,
+      "kind": "same",
+      "beforeLine": "tags:",
+      "afterLine": "tags:"
+     },
+     {
+      "lineNumber": 3,
+      "kind": "changed",
+      "beforeLine": "  - Meeting_Notes",
+      "afterLine": "  - meeting-notes"
+     },
+     {
+      "lineNumber": 4,
+      "kind": "same",
+      "beforeLine": "---",
+      "afterLine": "---"
+     },
+     {
+      "lineNumber": 5,
+      "kind": "changed",
+      "beforeLine": "Agenda #WeeklySync.",
+      "afterLine": "Agenda #weekly-sync."
+     },
+     {
+      "lineNumber": 6,
+      "kind": "same",
+      "beforeLine": "",
+      "afterLine": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "unmatched-folder-is-skipped",
+   "args": [
+    "Archive/Old.md",
+    "---\ntags:\n  - draft\n---\nBody #draft\n",
+    {
+     "kind": "rename",
+     "fromTag": "draft",
+     "toTag": "review"
+    },
+    "Projects"
+   ],
+   "expected": {
+    "path": "Archive/Old.md",
+    "matched": false,
+    "changed": false,
+    "nextContent": "---\ntags:\n  - draft\n---\nBody #draft\n",
+    "changes": [],
+    "diffLines": []
+   }
+  }
+ ]
+}

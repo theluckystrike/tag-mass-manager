@@ -1,0 +1,15 @@
+{
+	"id": "tag-mass-manager",
+	"name": "Tag Mass Manager",
+	"version": "1.0.0",
+	"changes": [],
+	"tip": "Run \"Mass add, rename, or delete a tag\" from the command palette or click the ribbon icon to preview and update inline and YAML frontmatter tags across your notes.",
+	"thanks": "Hi, I am Michael, a solo developer in Poland. Tag Mass Manager is one of over 100 small plugins that I make. Thank you for keeping your vault tags clean with it.",
+	"related": [
+		{
+			"id": "properties-batch-wrangler",
+			"name": "Properties Batch Wrangler",
+			"blurb": "Batch insert, rename, delete, and transform YAML frontmatter properties across notes."
+		}
+	]
+}

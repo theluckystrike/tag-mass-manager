@@ -1,0 +1,11 @@
+{
+	"id": "tag-mass-manager",
+	"name": "Tag Mass Manager",
+	"version": "1.0.0",
+	"minAppVersion": "1.13.4",
+	"description": "Inventory, add, rename, delete, and refactor inline and YAML frontmatter tags across your vault.",
+	"author": "Michael Lip",
+	"authorUrl": "https://github.com/theluckystrike",
+	"fundingUrl": "https://github.com/sponsors/theluckystrike",
+	"isDesktopOnly": false
+}

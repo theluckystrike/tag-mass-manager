@@ -1,0 +1,68 @@
+[
+	{
+		"feature": "mass-action",
+		"caption": "Mass add, rename, or delete a tag across inline text and YAML frontmatter with live preview.",
+		"note": "Projects/Launch.md",
+		"commands": ["tag-mass-manager:mass-tag-action"],
+		"wait": 800
+	},
+	{
+		"feature": "tag-inventory",
+		"caption": "Inspect every inline and YAML frontmatter tag across your vault with note counts.",
+		"note": "Projects/Launch.md",
+		"commands": ["tag-mass-manager:inspect-tag-inventory"],
+		"wait": 800
+	},
+	{
+		"feature": "tag-refactor",
+		"caption": "Refactor nested tag hierarchies, merge or split tags, and normalize casing.",
+		"note": "Projects/Launch.md",
+		"commands": ["tag-mass-manager:refactor-tag-hierarchy"],
+		"wait": 800
+	},
+	{
+		"feature": "diff-preview",
+		"caption": "Inspect dry-run side-by-side line diffs before applying tag refactors.",
+		"note": "Projects/Launch.md",
+		"commands": ["tag-mass-manager:refactor-tag-hierarchy"],
+		"wait": 800
+	},
+	{
+		"feature": "tag-audit",
+		"caption": "Audit single-use orphan tags and near-duplicate typo or case mismatch pairs.",
+		"note": "Projects/Launch.md",
+		"commands": ["tag-mass-manager:audit-orphan-typo-tags"],
+		"wait": 800
+	},
+	{
+		"feature": "what-pro",
+		"caption": "Interactive What Pro adds modal with sample demos.",
+		"note": "Projects/Launch.md",
+		"commands": ["tag-mass-manager:what-pro-adds"],
+		"wait": 800
+	},
+	{
+		"feature": "settings",
+		"caption": "Settings tab with default folder prefix, add target, status bar toggle, and Pro controls.",
+		"note": "Projects/Launch.md",
+		"eval": "app.setting.open(); app.setting.openTabById('tag-mass-manager'); 'ok';",
+		"wait": 800,
+		"after": "app.setting.close(); 'ok';"
+	},
+	{
+		"feature": "tag-mass-manager",
+		"caption": "Preview and apply a mass tag rename in Obsidian.",
+		"frames": [
+			{
+				"note": "Projects/Launch.md",
+				"commands": ["tag-mass-manager:mass-tag-action"],
+				"hold": 1200
+			},
+			{
+				"note": "Projects/Launch.md",
+				"commands": ["tag-mass-manager:inspect-tag-inventory"],
+				"hold": 1200
+			}
+		]
+	}
+]
