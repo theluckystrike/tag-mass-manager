@@ -6,8 +6,8 @@ import { showProNoticeWithWhatPro } from './license/github-obsidian';
 export const SPONSORS: SponsorsConfig = {
 	clientId: 'Ov23lic5UPGPZqhBlBGg',
 	sponsorLogin: 'theluckystrike',
-	minMonthlyUsd: 5,
-	oneTimeUsd: 15,
+	minMonthlyUsd: 9,
+	oneTimeUsd: 29,
 	oneTimeMonths: 0,
 	scope: 'read:user',
 };
@@ -15,7 +15,7 @@ export const SPONSORS: SponsorsConfig = {
 export const PRO_UI = {
 	proSummary:
 		'Pro adds unlimited vault-wide tag batches, nested tag hierarchy refactoring, merge/split/normalize-case rules, dry-run side-by-side diff previews, orphan and typo tag audits, and one-click atomic batch undo.',
-	priceText: 'Sponsor $5 a month, or $15 once. When you have paid $15 in total, Pro stays on.',
+	priceText: 'Sponsor $9 a month, or $29 once. When you have paid $29 in total, Pro stays on.',
 };
 
 export type ProUpgradeSurface = 'free-limit' | 'refactor' | 'diff' | 'audit' | 'undo' | 'settings';
